@@ -1,0 +1,95 @@
+{
+  "name": "New Request Telegram Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "11zSIRgH8QSN-b38y8BTqqUy-GpA-uTbDXeXLzhIOHdY",
+          "cachedResultName": "Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11zSIRgH8QSN-b38y8BTqqUy-GpA-uTbDXeXLzhIOHdY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11zSIRgH8QSN-b38y8BTqqUy-GpA-uTbDXeXLzhIOHdY/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "85eb5a3c-2f4b-4b24-aacb-189d843215da",
+      "name": "New Row in Requests",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "6yb6A3XZQulSTmX6",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "1567281898",
+        "text": "=New request from {{ $json.name }} for {{ $json.service }}. Request ID: {{ $json.request_id }}",
+        "additionalFields": {}
+      },
+      "id": "e6760b89-cc95-4bc1-952f-2e344dfdd247",
+      "name": "Send Telegram Message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "webhookId": "d68fcad0-7889-4b1d-bcf9-07840c057855",
+      "credentials": {
+        "telegramApi": {
+          "id": "j1b57hVBqNqeIh0B",
+          "name": "Telegram account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "New Row in Requests": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2a6019eb-3a64-4ab2-b781-e85f28fbf7bc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "32d9cf4da9fe330c44a8debfb430852a89acb2d9d671a03a6d434d975eb90bdf"
+  },
+  "nodeGroups": [],
+  "id": "1HAPFn2gvmdZA57E",
+  "tags": []
+}
